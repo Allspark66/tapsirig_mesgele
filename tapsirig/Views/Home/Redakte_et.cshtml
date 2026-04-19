@@ -1,0 +1,40 @@
+﻿@model tapsirig.Models.Rezervasyon
+
+@{
+    ViewData["Title"] = "Rezervasiyanı Redaktə Et";
+}
+
+<div class="container mt-5">
+    <div class="card shadow p-4" style="max-width: 500px; margin: auto; border-radius: 15px;">
+        <h3 class="mb-4 text-center"><i class="bi bi-pencil-square"></i> Rezervasiyanı Yenilə</h3>
+        
+        <form action="/Home/Yenile" method="post">
+            <input type="hidden" name="Id" value="@Model.Id" />
+            
+            <div class="mb-3">
+                <label class="form-label">Otaq Nömrəsi:</label>
+                <select class="form-select" name="OtaqNo">
+                    <!— Şərtləri kənarlaşdırıb birbaşa daxildə yoxlayırıq —>
+                    <option value="Otaq 401" selected="@(Model.OtaqNo == "Otaq 401" ? "selected" : null)">Otaq 401</option>
+                    <option value="Otaq 402" selected="@(Model.OtaqNo == "Otaq 402" ? "selected" : null)">Otaq 402</option>
+                    <option value="Otaq 403" selected="@(Model.OtaqNo == "Otaq 403" ? "selected" : null)">Otaq 403</option>
+                </select>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Tarix:</label>
+                <input type="date" name="Tarix" value="@Model.Tarix" class="form-control" required />
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Saat:</label>
+                <input type="time" name="Saat" value="@Model.Saat" class="form-control" required />
+            </div>
+            
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary w-100">Yadda Saxla</button>
+                <a href="/Home/Index" class="btn btn-secondary w-100">Ləğv et</a>
+            </div>
+        </form>
+    </div>
+</div>

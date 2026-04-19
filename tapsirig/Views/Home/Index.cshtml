@@ -1,0 +1,97 @@
+﻿@model List<tapsirig.Models.Rezervasyon>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="reservation-container">
+    <div class="card shadow-sm p-4">
+        <h2 class="text-center mb-4"><i class="bi bi-calendar-event"></i> İclas Otağı Rezervasiyası</h2>
+
+        <form action="/Home/Elave_et" method="post">
+            <div class="row g-3 align-items-end mb-4">
+                <div class="col-md-4">
+                    <label class="form-label">Otaq Seçin:</label>
+                    <select class="form-select" name="OtaqNo">
+                        <option value="Otaq 401">Otaq 401</option>
+                        <option value="Otaq 402" selected>Otaq 402</option>
+                        <option value="Otaq 403">Otaq 403</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Tarix:</label>
+                    <input type="date" class="form-control" name="Tarix" id="tarixInput" required>
+                    <script>
+                        var today = new Date().toISOString().split('T')[0];
+                        document.getElementById('tarixInput').setAttribute('min', today);
+                    </script>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Saat:</label>
+                    <input type="time" class="form-control" name="Saat" required>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-success w-100 py-2">Əlavə et</button>
+                </div>
+            </div>
+        </form>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-dark-custom" style="background-color: #455a64; color: white;">
+                    <tr>
+                        <th>Otaq No</th>
+                        <th>Tarix</th>
+                        <th>Saat</th>
+                        <th>Əməliyyatlar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.OtaqNo</td>
+                                <td>@item.Tarix</td>
+                                <td>@item.Saat</td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a href="/Home/Redakte_et/@item.Id" class="btn btn-warning btn-sm text-white">Redaktə</a>
+
+                                        <form action="/Home/Sil" method="post" onsubmit="return confirm('Bu rezervasiyanı silməyə əminsiniz?')">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit" class="btn btn-danger btn-sm">Sil</button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">Hələ ki, heç bir rezervasiya yoxdur.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table-dark-custom th {
+        background-color: #455a64 !important;
+        color: white !important;
+        border: none;
+    }
+    .reservation-container {
+        max-width: 900px;
+        margin: 50px auto;
+    }
+    .card {
+        border-radius: 15px;
+        border: none;
+    }
+</style>

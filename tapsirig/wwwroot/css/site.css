@@ -1,0 +1,58 @@
+﻿body {
+    background-color: #f4f7f6; /* Arxa fon rəngi */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.reservation-container {
+    max-width: 900px;
+    margin: 50px auto;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+h2 {
+    color: #333;
+    font-weight: 600;
+}
+
+/* Cədvəlin yuxarı hissəsinin tünd rəngi */
+.table-dark-custom {
+    background-color: #4a5d6e;
+    color: white;
+}
+
+    .table-dark-custom th {
+        padding: 15px;
+        font-weight: 500;
+    }
+
+/* Düymələrin stilləri */
+.btn-success {
+    background-color: #5cb85c;
+    border: none;
+}
+
+.btn-warning {
+    background-color: #f0ad4e;
+    border: none;
+}
+
+.btn-danger {
+    background-color: #d9534f;
+    border: none;
+}
+
+.form-control, .form-select {
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+}
+
+/* Cədvəl sətirləri arası məsafə */
+.table tbody td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #eee;
+}
